@@ -1,0 +1,27 @@
+/*
+ * Example Blizzard file for debugging
+ */
+
+void test()
+{
+    WRITELN("Inside testing.");
+}
+
+test();
+test();
+
+int double(int x)
+{
+    ret x * 2;
+}
+
+int eight = double(4);
+int eight_hundred = double(double(20 * 5 + 150 - 50));
+WRITELN(eight);
+WRITELN(eight_hundred);
+
+str getName()
+{
+    ret "John";
+}
+WRITELN(getName());
