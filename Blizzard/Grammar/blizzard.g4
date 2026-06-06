@@ -5,7 +5,10 @@ grammar blizzard;
 //////////////////////////////////////////////////////////////////////////////////////////
 
 program: statement* EOF;
-statement: (expression | variableDeclaration) ';';
+statement
+    : ((expression | variableDeclaration) SEMI)
+    | functionDefinition
+    ;
 
 expression
     : literal                           #literalExpression
@@ -17,8 +20,17 @@ expression
     ;
 
 literal: STRING | INTEGER | DECIMAL;
-variableDeclaration: TYPE IDENTIFIER '=' expression;
+type: TYPE_NAME | IDENTIFIER;
+variableDeclaration: type IDENTIFIER '=' expression;
+functionDefinition
+    : VOID IDENTIFIER '(' (parameter_declaration (',' parameter_declaration)*)? ')' '{' statement* return_void_statement? '}'   #voidFunctionDefinition
+    | type IDENTIFIER '(' (parameter_declaration (',' parameter_declaration)*)? ')' '{' statement* return_statement '}'         #typeFunctionDefinition
+    ;
 functionCall: IDENTIFIER '(' (expression (',' expression)*)? ')';
+
+parameter_declaration: type IDENTIFIER;
+return_statement: RET (IDENTIFIER | literal | expression) SEMI;
+return_void_statement: RET functionCall? SEMI;
 
 
 
@@ -26,7 +38,12 @@ functionCall: IDENTIFIER '(' (expression (',' expression)*)? ')';
 // Lexer Rules
 //////////////////////////////////////////////////////////////////////////////////////////
 
-TYPE: 'str' | 'int' | 'dec';                // The valid variable types
+SEMI: ';';
+
+VOID: 'void';
+RET: 'ret';
+
+TYPE_NAME: 'str' | 'int' | 'dec';           // The valid type literal names
 STRING: '"' ~'"'* '"';                      // Matches a string literal
 INTEGER: '-'? [0-9]+;                       // Matches an integer literal
 DECIMAL: '-'? [0-9]* '.' [0-9]+;            // Matches a decimal literal

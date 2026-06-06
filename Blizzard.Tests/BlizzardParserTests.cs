@@ -2,6 +2,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Antlr4.Runtime;
 using System;
 using System.Collections.Generic;
+using Blizzard.Visitor;
 
 namespace Blizzard.Tests;
 
@@ -72,19 +73,19 @@ public class BlizzardParserTests
             yield return new object[]
             {
                 "str name = \"John Smith\"",
-                new Variable("name", VariableType.STR, "John Smith")
+                new Variable("name", "str", "John Smith")
             };
 
             yield return new object[]
             {
                 "int age = 34",
-                new Variable("age", VariableType.INT, 34)
+                new Variable("age", "int", 34)
             };
             
             yield return new object[]
             {
                 "dec salary = 42.15",
-                new Variable("salary", VariableType.DEC, 42.15)
+                new Variable("salary", "dec", 42.15)
             };
         }
     }

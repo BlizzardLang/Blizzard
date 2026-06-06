@@ -58,6 +58,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Examples\funcs.bzz">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Examples\john.bzz">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -7,7 +7,7 @@
 // Allows debugging in an IDE without building and running from the command line
 if (args.Length == 0)
 {
-    args = "run Examples/john.bzz".Split();
+    args = "run Examples/funcs.bzz".Split();
 }
 #endif
 

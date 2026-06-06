@@ -1,0 +1,17 @@
+use IO;
+
+class Person
+{
+    pub str Name { get; prv set; }
+    pub int Age { get; prv set; }
+
+    pub Person(this.name, this.age) {}
+
+    pub void Greet()
+    {
+        IO.PrintLn(f"Hello, {this.name}!");
+    }
+}
+
+Person john = new("John", 21);
+john.greet();
